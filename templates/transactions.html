@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Transactions | Digital Receipt{% endblock %}
+{% block content %}
+<div class="section-heading">
+    <div>
+        <span class="eyebrow">RECORDS</span>
+        <h1>Transactions</h1>
+        <p>Search, filter and print your transaction records.</p>
+    </div>
+    <a href="{{ url_for('add_transaction') }}" class="btn btn-primary">＋ New Transaction</a>
+</div>
+
+<div class="content-card filter-card">
+    <form method="get" action="{{ url_for('transactions') }}" class="filter-form">
+        <div class="search-field">
+            <span>⌕</span>
+            <input type="text" name="q" placeholder="Search invoice, customer or item..." value="{{ query or '' }}">
+        </div>
+        <div>
+            <label>From</label>
+            <input type="date" name="start_date" value="{{ start_date or '' }}">
+        </div>
+        <div>
+            <label>To</label>
+            <input type="date" name="end_date" value="{{ end_date or '' }}">
+        </div>
+        <button type="submit" class="btn btn-secondary">Search</button>
+        <a href="{{ url_for('transactions') }}" class="btn btn-light">Reset</a>
+    </form>
+    <div class="export-row">
+        <span>Export records:</span>
+        <a href="{{ url_for('export_csv') }}" class="export-btn csv">↓ CSV</a>
+        <a href="{{ url_for('export_excel') }}" class="export-btn excel">↓ Excel</a>
+    </div>
+</div>
+
+<div class="content-card">
+    <div class="card-heading">
+        <div>
+            <h2>All Transactions</h2>
+            <p>{{ transactions|length }} record(s) found</p>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr>
+                <th>Invoice</th><th>Customer</th><th>Service / Item</th><th>Amount</th><th>Date</th><th>Action</th>
+            </tr></thead>
+            <tbody>
+            {% for t in transactions %}
+            <tr>
+                <td><span class="invoice-badge">{{ t.invoice_no }}</span></td>
+                <td><strong>{{ t.customer_name }}</strong></td>
+                <td>{{ t.items }}</td>
+                <td class="amount">₦{{ "{:,.2f}".format(t.amount) }}</td>
+                <td>{{ t.date.strftime('%d %b %Y, %H:%M') }}</td>
+                <td><a href="{{ url_for('receipt', transaction_id=t.id) }}" class="action-btn">🖨 Print</a></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="empty">No transactions found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

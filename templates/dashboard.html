@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Digital Receipt{% endblock %}
+{% block content %}
+<div class="section-heading">
+    <div>
+        <span class="eyebrow">OVERVIEW</span>
+        <h1>Dashboard</h1>
+        <p>Here is a quick summary of your business activity.</p>
+    </div>
+    <a href="{{ url_for('add_transaction') }}" class="btn btn-primary">＋ New Transaction</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">₦</div>
+        <div><span>Total Sales</span><strong>₦{{ "{:,.2f}".format(total_sales) }}</strong></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">◷</div>
+        <div><span>Today's Sales</span><strong>₦{{ "{:,.2f}".format(today_sales) }}</strong></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon purple">▣</div>
+        <div><span>This Month</span><strong>₦{{ "{:,.2f}".format(month_sales) }}</strong></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon orange">♙</div>
+        <div><span>Customers</span><strong>{{ total_customers }}</strong></div>
+    </div>
+</div>
+
+<div class="content-card">
+    <div class="card-heading">
+        <div>
+            <h2>Recent Transactions</h2>
+            <p>Your latest recorded transactions.</p>
+        </div>
+        <a href="{{ url_for('transactions') }}" class="text-link">View all →</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr>
+                <th>Invoice</th><th>Customer</th><th>Service / Item</th><th>Amount</th><th>Date</th>
+            </tr></thead>
+            <tbody>
+            {% for t in recent_transactions %}
+            <tr>
+                <td><span class="invoice-badge">{{ t.invoice_no }}</span></td>
+                <td><strong>{{ t.customer_name }}</strong></td>
+                <td>{{ t.items }}</td>
+                <td class="amount">₦{{ "{:,.2f}".format(t.amount) }}</td>
+                <td>{{ t.date.strftime('%d %b %Y, %H:%M') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="empty">No recent transactions.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

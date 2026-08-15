@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Home | Digital Receipt{% endblock %}
+{% block content %}
+<div class="project-credit">
+    <span>STUDENT PROJECT</span>
+    <strong>Developed by Sulaiman Musa Oluwasina (24/CTN/2322) &amp; Adeyemi Omowonuola Timothy (24/CTN/3289)</strong>
+</div>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">BUSINESS MANAGEMENT</span>
+        <h1>Digital Receipt &amp;<br><span>Invoice System</span></h1>
+        <p>Create professional receipts, track sales, manage customers and export transaction records from one simple dashboard.</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('add_transaction') }}" class="btn btn-primary">＋ New Transaction</a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-light">View Dashboard →</a>
+        </div>
+    </div>
+    <div class="hero-card">
+        <div class="receipt-preview">
+            <div class="receipt-top">
+                <span class="receipt-logo">▣</span>
+                <div>
+                    <strong>RECEIPT</strong>
+                    <small>Digital Invoice</small>
+                </div>
+            </div>
+            <div class="receipt-line"></div>
+            <div class="preview-row"><span>Customer</span><b>Sample Customer</b></div>
+            <div class="preview-row"><span>Service</span><b>Computer Service</b></div>
+            <div class="preview-row"><span>Amount</span><b>₦25,000</b></div>
+            <div class="receipt-line"></div>
+            <div class="preview-total"><span>Total</span><strong>₦25,000</strong></div>
+            <div class="paid">PAID</div>
+        </div>
+    </div>
+</section>
+
+<section class="feature-grid">
+    <div class="feature-card">
+        <div class="feature-icon blue">₦</div>
+        <h3>Sales Tracking</h3>
+        <p>Monitor total, daily and monthly sales at a glance.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon green">✓</div>
+        <h3>Professional Receipts</h3>
+        <p>Generate clean PDF receipts for customers instantly.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon purple">↗</div>
+        <h3>Easy Export</h3>
+        <p>Export your records to CSV or Excel whenever needed.</p>
+    </div>
+</section>
+{% endblock %}
